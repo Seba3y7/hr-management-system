@@ -1,0 +1,93 @@
+@using WebApplication1.Models
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Reports</h1>
+        <p class="page-subtitle">A quick read of headcount, leave decisions and the latest attendance records.</p>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="panel">
+        <div class="panel-head">
+            <h2>Employees per department</h2>
+        </div>
+        <div class="table-responsive">
+            <table class="table data-table">
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th class="num">Employees</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in ViewBag.ByDept)
+                    {
+                        <tr>
+                            <td class="strong">@r.Name</td>
+                            <td class="num">@r.Count</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-head">
+            <h2>Leaves by status</h2>
+        </div>
+        <div class="table-responsive">
+            <table class="table data-table">
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th class="num">Requests</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in ViewBag.Leaves)
+                    {
+                        <tr>
+                            <td class="strong">@r.Status</td>
+                            <td class="num">@r.Count</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-spaced">
+    <div class="panel-head">
+        <h2>Latest attendance</h2>
+        <span class="hint">The 20 most recent records.</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table data-table">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (Attendance a in ViewBag.Attendance)
+                {
+                    <tr>
+                        <td class="strong">@a.Employee?.FullName</td>
+                        <td>@a.Date.ToString("yyyy-MM-dd")</td>
+                        <td>@(a.CheckIn?.ToString("HH:mm") ?? "Not set")</td>
+                        <td>@(a.CheckOut?.ToString("HH:mm") ?? "Not set")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
