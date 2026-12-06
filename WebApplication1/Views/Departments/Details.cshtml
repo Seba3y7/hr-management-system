@@ -1,0 +1,27 @@
+@model WebApplication1.Models.Department
+
+@{
+    ViewData["Title"] = "Department details";
+}
+
+<div class="page-header">
+    <div>
+        <h1>@Model.Name</h1>
+        <p class="page-subtitle">Department record.</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-body">
+        <dl class="detail-list">
+            <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+            <dd>@Html.DisplayFor(model => model.Name)</dd>
+            <dt>Department ID</dt>
+            <dd>@Model.Id</dd>
+        </dl>
+    </div>
+</div>
