@@ -1,0 +1,50 @@
+@model WebApplication1.Models.Payroll
+@{
+    ViewData["Title"] = "Calculate salary";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Calculate salary</h1>
+        <p class="page-subtitle">The basic salary is taken from the employee record. Net salary is the basic salary plus allowances minus deductions.</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-grid">
+            <div class="form-field span-2">
+                <label asp-for="EmployeeId" class="form-label">Employee</label>
+                <select asp-for="EmployeeId" class="form-select" asp-items="ViewBag.EmployeeId"></select>
+                <span asp-validation-for="EmployeeId" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="Month" class="form-label">Month</label>
+                <input asp-for="Month" class="form-control" />
+                <span asp-validation-for="Month" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="Year" class="form-label">Year</label>
+                <input asp-for="Year" class="form-control" />
+                <span asp-validation-for="Year" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="Allowances" class="form-label">Allowances</label>
+                <input asp-for="Allowances" class="form-control" />
+                <span asp-validation-for="Allowances" class="text-danger"></span>
+            </div>
+            <div class="form-field">
+                <label asp-for="Deductions" class="form-label">Deductions</label>
+                <input asp-for="Deductions" class="form-control" />
+                <span asp-validation-for="Deductions" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save payroll record</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
