@@ -1,0 +1,75 @@
+@model IEnumerable<WebApplication1.Models.Attendance>
+@{
+    ViewData["Title"] = "Attendance";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Attendance</h1>
+        <p class="page-subtitle">Check an employee in or out for today, then review the recorded days below.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-head">
+        <h2>Today's check-in</h2>
+        <span class="hint">Pick an employee first, then choose check in or check out.</span>
+    </div>
+    <div class="panel-body">
+        <div class="checkin-panel">
+            <div class="field">
+                <label class="form-label" for="emp">Employee</label>
+                <select id="emp" class="form-select" asp-items="ViewBag.EmployeeId"></select>
+            </div>
+
+            <div class="checkin-actions">
+                <form asp-action="CheckIn" method="post" onsubmit="this.employeeId.value=document.getElementById('emp').value">
+                    <input type="hidden" name="employeeId" />
+                    <button type="submit" class="btn btn-success">Check in</button>
+                </form>
+                <form asp-action="CheckOut" method="post" onsubmit="this.employeeId.value=document.getElementById('emp').value">
+                    <input type="hidden" name="employeeId" />
+                    <button type="submit" class="btn btn-danger">Check out</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-card" style="margin-top:20px">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <strong>No attendance records yet</strong>
+            <p>Records appear here after the first check in.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table data-table">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Date</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th class="num">Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="strong">@item.Employee?.FullName</td>
+                            <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                            <td>@(item.CheckIn?.ToString("HH:mm") ?? "Not set")</td>
+                            <td>@(item.CheckOut?.ToString("HH:mm") ?? "Not set")</td>
+                            <td class="num">@(item.HoursWorked?.ToString() ?? "Not set")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
