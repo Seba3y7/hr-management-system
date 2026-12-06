@@ -1,0 +1,57 @@
+@model IEnumerable<WebApplication1.Models.Employee>
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Employees</h1>
+        <p class="page-subtitle">Everyone on the payroll, with the department they belong to.</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Create" class="btn btn-primary">Add employee</a>
+    </div>
+</div>
+
+<div class="table-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <strong>No employees yet</strong>
+            <p>Add the first employee to start recording attendance and salaries.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Job title</th>
+                        <th>Department</th>
+                        <th class="num">Basic salary</th>
+                        <th class="num">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="strong">@item.FullName</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.JobTitle) ? "Not set" : item.JobTitle)</td>
+                            <td>@(item.Department?.Name ?? "Not set")</td>
+                            <td class="num">@item.BasicSalary.ToString("N2")</td>
+                            <td>
+                                <div class="row-actions">
+                                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                    <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
