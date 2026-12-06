@@ -1,0 +1,54 @@
+@model IEnumerable<WebApplication1.Models.Payroll>
+@{
+    ViewData["Title"] = "Payroll";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Payroll</h1>
+        <p class="page-subtitle">Monthly salaries calculated from the employee's basic salary, allowances and deductions.</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Create" class="btn btn-primary">Calculate salary</a>
+    </div>
+</div>
+
+<div class="table-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <strong>No payroll records yet</strong>
+            <p>Use calculate salary to create the first monthly record.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table data-table">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Period</th>
+                        <th class="num">Basic</th>
+                        <th class="num">Allowances</th>
+                        <th class="num">Deductions</th>
+                        <th class="num">Net salary</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="strong">@item.Employee?.FullName</td>
+                            <td>@item.Month / @item.Year</td>
+                            <td class="num">@item.BasicSalary.ToString("N2")</td>
+                            <td class="num">@item.Allowances.ToString("N2")</td>
+                            <td class="num">@item.Deductions.ToString("N2")</td>
+                            <td class="num strong">@item.NetSalary.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
