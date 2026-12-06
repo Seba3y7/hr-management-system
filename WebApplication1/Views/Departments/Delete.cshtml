@@ -1,0 +1,31 @@
+@model WebApplication1.Models.Department
+
+@{
+    ViewData["Title"] = "Delete department";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Delete department</h1>
+        <p class="page-subtitle">This removes the department record. It cannot be undone.</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <p class="form-note">Check the record before deleting it.</p>
+
+    <dl class="detail-list">
+        <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd>@Html.DisplayFor(model => model.Name)</dd>
+        <dt>Department ID</dt>
+        <dd>@Model.Id</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Delete department</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
