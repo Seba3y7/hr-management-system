@@ -1,0 +1,32 @@
+@model WebApplication1.Models.Employee
+@{
+    ViewData["Title"] = "Delete employee";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Delete employee</h1>
+        <p class="page-subtitle">This removes the employee record. It cannot be undone.</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <p class="form-note">You are about to delete <strong>@Model.FullName</strong>.</p>
+
+    <dl class="detail-list">
+        <dt>Name</dt>
+        <dd>@Model.FullName</dd>
+        <dt>Job title</dt>
+        <dd>@(string.IsNullOrWhiteSpace(Model.JobTitle) ? "Not set" : Model.JobTitle)</dd>
+        <dt>Department</dt>
+        <dd>@(Model.Department?.Name ?? "Not set")</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Delete employee</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
