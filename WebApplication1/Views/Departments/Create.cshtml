@@ -1,0 +1,31 @@
+@model WebApplication1.Models.Department
+
+@{
+    ViewData["Title"] = "New department";
+}
+
+<div class="page-header">
+    <div>
+        <h1>New department</h1>
+        <p class="page-subtitle">Give the department a name. Employees can be assigned to it afterwards.</p>
+    </div>
+</div>
+
+<div class="form-card">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-grid">
+            <div class="form-field span-2">
+                <label asp-for="Name" class="form-label">Department name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Create department</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
