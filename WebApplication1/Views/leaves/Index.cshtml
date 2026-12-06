@@ -1,0 +1,87 @@
+@model IEnumerable<WebApplication1.Models.LeaveRequest>
+@{
+    ViewData["Title"] = "Leave requests";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Leave requests</h1>
+        <p class="page-subtitle">Requests waiting for a decision can be approved or rejected here.</p>
+    </div>
+    <div class="page-actions">
+        <a asp-action="Create" class="btn btn-primary">New request</a>
+    </div>
+</div>
+
+<div class="table-card">
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <strong>No leave requests yet</strong>
+            <p>Create a request to see it listed here.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table data-table">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th class="num">Days</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th class="num">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="strong">@item.Employee?.FullName</td>
+                            <td>@item.LeaveType</td>
+                            <td>@item.FromDate.ToString("yyyy-MM-dd")</td>
+                            <td>@item.ToDate.ToString("yyyy-MM-dd")</td>
+                            <td class="num">@item.Days</td>
+                            <td class="cell-muted">@item.Reason</td>
+                            <td>
+                                @if (item.Status == "Approved")
+                                {
+                                    <span class="badge-status badge-approved">Approved</span>
+                                }
+                                else if (item.Status == "Rejected")
+                                {
+                                    <span class="badge-status badge-rejected">Rejected</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status badge-pending">Pending</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="row-actions">
+                                    @if (item.Status == "Pending")
+                                    {
+                                        <form asp-action="Approve" asp-route-id="@item.Id" method="post">
+                                            <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                        </form>
+                                        <form asp-action="Reject" asp-route-id="@item.Id" method="post">
+                                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <span class="cell-muted">No action</span>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
