@@ -1,66 +1,50 @@
 # HR Management System
 
-My graduation project for the ITI .NET diploma. It is an ASP.NET Core MVC web app for handling basic HR work: departments, employees, attendance, leave requests, payroll and a few reports.
+A web app for the everyday work of an HR department: departments, employees, attendance, leave requests, monthly payroll and a few reports. It was my graduation project for the ITI .NET diploma.
 
-## What the app does
+## The problem
 
-- Login with two built-in roles, Admin and HR. Pages need a login. Payroll is Admin only.
+A small company keeps this in spreadsheets: a sheet of employees, a sheet for who came in today, leave requests in an email thread, and payroll recalculated by hand every month. That works until someone leaves, a request gets lost, or two people edit the same file.
+
+This puts those four things in one place with a login in front of them, so attendance is recorded once and payroll is calculated from the salary that is already stored.
+
+## How it works
+
+It is an ASP.NET Core MVC app. Controllers handle the pages, Entity Framework Core reads and writes SQL Server, and Razor views render the tables and forms. Login uses cookie authentication with two roles, and the role decides which pages open.
+
+## Features
+
+- Login with two roles, Admin and HR. Every page needs a login, and payroll is Admin only.
 - Departments: list, create, edit, details and delete.
-- Employees: list, create, edit and delete. Each employee has a department, job title, contact details, hire date and basic salary.
-- Attendance: pick an employee and check in or out for today. Hours worked are calculated from the two times.
-- Leave requests: create a request (Annual, Sick, Casual or Unpaid) and approve or reject pending ones.
-- Payroll: calculate a monthly salary as basic salary plus allowances minus deductions.
+- Employees: list, create, edit and delete, each with a department, job title, contact details, hire date and basic salary.
+- Attendance: pick an employee and check in or out for today. Hours worked are calculated from the two times, and a second check-in on the same day is refused.
+- Leave requests: create a request as Annual, Sick, Casual or Unpaid, and approve or reject the pending ones.
+- Payroll: a monthly record per employee with basic salary, allowances and deductions, and the net salary.
 - Reports: employees per department, leave requests by status, and the latest attendance records.
 
-## Stack
-
-- ASP.NET Core MVC on .NET 10
-- Entity Framework Core 10 with SQL Server and migrations
-- Cookie authentication with roles
-- Razor views, Bootstrap 5 and a custom stylesheet (no CDN, everything is served locally)
-
-## Project structure
-
-```
-WebApplication1/
-  Controllers/   Account, Attendance, Departments, Employees, Home, Leaves, Payroll, Reports
-  Models/        Department, Employee, Attendance, Payroll (LeaveRequest sits in Controllers/LeaveRequest.cs)
-  data/          ApplicationDbContext
-  Migrations/    EF Core migrations for the whole schema
-  Views/         Razor views for each area, plus the shared layouts
-  wwwroot/       site.css and the Bootstrap and jQuery libraries
-```
-
-## How to run
+## Run it
 
 You need the .NET SDK and SQL Server (Express or LocalDB).
 
-1. Check the `DefaultConnection` string in `WebApplication1/appsettings.json` and change the server name if yours is different. It uses Windows authentication, so there is no password in the file.
+1. Check `DefaultConnection` in `WebApplication1/appsettings.json` and change the server name if yours is different. It uses Windows authentication, so there is no password in the file.
 2. From the `WebApplication1` folder, create the database:
 
-   ```
+   ```bash
    dotnet ef database update
    ```
 
 3. Start the app:
 
-   ```
+   ```bash
    dotnet run
    ```
 
-4. Open the address shown in the console and log in.
+4. Open the address the console prints and log in. The users are hard-coded for this project: `admin` / `admin123` and `hr` / `hr123`.
 
-The users are hard-coded in `AccountController` for this project: `admin` / `admin123` and `hr` / `hr123`.
+## Tech stack
 
-## What I learned
+ASP.NET Core MVC on .NET 10, Entity Framework Core 10 with SQL Server and code-first migrations, cookie authentication with roles, Razor views, Bootstrap 5 and a custom stylesheet (all served locally, no CDN).
 
-- Building an MVC app with controllers, models and views.
-- Using EF Core code-first with migrations.
-- Cookie authentication and role-based access.
-- Form validation with data annotations.
-- Laying out a small admin interface with Bootstrap and custom CSS.
+## What I would improve next
 
-## Known limits
-
-- Users are hard-coded, not stored in the database.
-- There is no automated test project.
+The users are hard-coded in `AccountController` instead of being stored with hashed passwords, and `LeavesController` has no `[Authorize]` attribute, so the leave pages can be opened without logging in. Those two come before anything else, and there is no test project yet.
