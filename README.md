@@ -47,4 +47,4 @@ ASP.NET Core MVC on .NET 10, Entity Framework Core 10 with SQL Server and code-f
 
 ## What I would improve next
 
-The users are hard-coded in `AccountController` instead of being stored with hashed passwords, and `LeavesController` has no `[Authorize]` attribute, so the leave pages can be opened without logging in. Those two come before anything else, and there is no test project yet.
+Login uses two users written into the code instead of being stored with hashed passwords, and there is no test project yet. While tidying this up I found and fixed a real hole: `LeavesController` had no `[Authorize]`, so the leave pages could be opened without logging in. Every controller that should need a login now has it.
